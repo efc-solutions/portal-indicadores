@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-24T13:30:24.269Z",
+  "updatedAt": "2026-11-26T12:25:50.238Z",
   "admin": {
     "salt": "sAEI9rOhg+obnHroA/WC6w==",
     "hash": "G78OTob5hCagiYEWhVpjiwFRHdvH61gKcR+LFej2zKo=",
@@ -47,6 +47,12 @@
       "name": "Painel Financeiro",
       "area": "Financeiro",
       "url": "https://app.powerbi.com/reportEmbed?reportId=847e3a25-7a14-42ec-8909-8809e9a51323&autoAuth=true&ctid=30ae13ae-2a15-4e61-a8f7-5a4e1000da84"
+    },
+    {
+      "id": "a1091116-b3de-4864-ada7-06a164dbe89a",
+      "name": "Atualização Cadastral",
+      "area": "Associados",
+      "url": "https://app.powerbi.com/reportEmbed?reportId=1552ee97-64a5-48f0-a06d-c5c68dfa1d70&autoAuth=true&ctid=30ae13ae-2a15-4e61-a8f7-5a4e1000da84"
     }
   ]
 }
