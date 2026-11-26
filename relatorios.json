@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-26T12:25:50.238Z",
+  "updatedAt": "2026-11-26T13:29:11.416Z",
   "admin": {
     "salt": "sAEI9rOhg+obnHroA/WC6w==",
     "hash": "G78OTob5hCagiYEWhVpjiwFRHdvH61gKcR+LFej2zKo=",
@@ -53,6 +53,12 @@
       "name": "Atualização Cadastral",
       "area": "Associados",
       "url": "https://app.powerbi.com/reportEmbed?reportId=1552ee97-64a5-48f0-a06d-c5c68dfa1d70&autoAuth=true&ctid=30ae13ae-2a15-4e61-a8f7-5a4e1000da84"
+    },
+    {
+      "id": "4d353d64-d6ac-49ae-9624-6186cbed2514",
+      "name": "Eventos",
+      "area": "Comunicação",
+      "url": "https://app.powerbi.com/reportEmbed?reportId=f0f32289-769f-4ed9-86d4-95ef82db0127&autoAuth=true&ctid=30ae13ae-2a15-4e61-a8f7-5a4e1000da84"
     }
   ]
 }
