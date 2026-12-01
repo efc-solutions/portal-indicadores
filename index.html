@@ -2534,6 +2534,46 @@ body {
   }
 }
 
+/* ---------- Cada página = 1 relatório ---------- */
+.item-label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.item-label .item-name,
+.item-label .item-parent {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-parent {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.area-card-list a.area-card-more {
+  padding: 6px 10px;
+  color: var(--brand-700);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.area-card-list a.area-card-more::before {
+  display: none;
+}
+
+.report-name-parent {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
 </style>
   </head>
   <body class="on-home">
@@ -2715,13 +2755,6 @@ body {
             </div>
           </div>
 
-          <nav class="page-nav" id="page-nav" aria-labelledby="page-nav-label" hidden>
-            <p class="page-nav-label" id="page-nav-label">
-              Páginas <span class="page-nav-count" id="page-count"></span>
-            </p>
-            <div class="page-list" id="page-list"></div>
-          </nav>
-
           <div class="report-frame" id="report-panel" role="tabpanel">
             <div class="skeleton" id="report-skeleton" aria-hidden="true">
               <span class="sk-line"></span>
@@ -2823,10 +2856,11 @@ body {
           </div>
 
           <fieldset class="field pages-field">
-            <legend class="field-label">Páginas do relatório (opcional)</legend>
+            <legend class="field-label">Páginas do painel (opcional)</legend>
             <p class="field-help" id="pages-help">
               Para cada página: abra o relatório no Power BI, clique na página e copie o link da barra do
-              navegador. Cada página vira um item no portal e abre direto nela.
+              navegador. <strong>Cada página vira um relatório no portal</strong>, com aba própria e contagem
+              própria. Sem páginas cadastradas, o painel inteiro conta como 1 relatório.
             </p>
             <ol class="pages-editor" id="pages-editor" aria-describedby="pages-help"></ol>
             <button type="button" class="btn btn-secondary btn-sm add-page-btn" id="add-page-btn">
@@ -3092,9 +3126,6 @@ const els = {
   areaChips: $('area-chips'),
   tabs: $('report-tabs'),
   reportName: $('report-name'),
-  pageNav: $('page-nav'),
-  pageList: $('page-list'),
-  pageCount: $('page-count'),
   pagesEditor: $('pages-editor'),
   addPageBtn: $('add-page-btn'),
   pagesError: $('pages-error'),
@@ -3302,8 +3333,22 @@ function embedUrlFor(report, page) {
   return url.href;
 }
 
-function countPages(reports) {
-  return reports.reduce((total, r) => total + r.pages.length, 0);
+/* Cada página cadastrada é um relatório no portal.
+   Um painel do Power BI sem páginas cadastradas conta como 1 relatório. */
+function itemsOf(reports) {
+  return reports.flatMap((r) =>
+    r.pages.length
+      ? r.pages.map((p) => ({ key: `${r.id}~${p.id}`, report: r, page: p, name: p.name, parent: r.name }))
+      : [{ key: r.id, report: r, page: null, name: r.name, parent: null }],
+  );
+}
+
+function countItems(reports) {
+  return itemsOf(reports).length;
+}
+
+function itemHref(item) {
+  return hrefFor(item.report.area, item.report.id, item.page ? item.page.id : null);
 }
 
 function sanitizeReports(list) {
@@ -3569,17 +3614,20 @@ function getActiveReport() {
 }
 
 function resolveAreaRoute() {
-  const inArea = state.reports.filter((r) => r.area === route.area);
-  if (inArea.length === 0) {
+  const items = itemsOf(state.reports.filter((r) => r.area === route.area));
+  if (items.length === 0) {
     route = { view: 'home', area: null, reportId: null, pageId: null };
     history.replaceState(null, '', `${window.location.pathname}${window.location.search}#/`);
     return false;
   }
-  const wanted = route.reportId || lastByArea.get(route.area) || activeId;
-  activeId = inArea.some((r) => r.id === wanted) ? wanted : inArea[0].id;
-  const report = getActiveReport();
-  const wantedPage = route.reportId === report.id ? route.pageId : null;
-  activePageId = report.pages.some((p) => p.id === wantedPage) ? wantedPage : report.pages[0] ? report.pages[0].id : null;
+  const fromRoute = route.reportId
+    ? items.find((it) => it.report.id === route.reportId && (route.pageId ? it.page && it.page.id === route.pageId : true))
+    : null;
+  const remembered = items.find((it) => it.key === lastByArea.get(route.area));
+  const current = items.find((it) => it.report.id === activeId && (it.page ? it.page.id === activePageId : true));
+  const chosen = fromRoute || remembered || current || items[0];
+  activeId = chosen.report.id;
+  activePageId = chosen.page ? chosen.page.id : null;
   return true;
 }
 
@@ -3623,9 +3671,8 @@ function renderStats() {
   const items = [];
   if (state.reports.length) {
     items.push([String(getAreas().length), getAreas().length === 1 ? 'área' : 'áreas']);
-    items.push([String(state.reports.length), state.reports.length === 1 ? 'relatório' : 'relatórios']);
-    const pages = countPages(state.reports);
-    if (pages) items.push([String(pages), pages === 1 ? 'página' : 'páginas']);
+    const total = countItems(state.reports);
+    items.push([String(total), total === 1 ? 'relatório' : 'relatórios']);
   }
   if (published.updatedAt && !dirty) items.push([formatDate(published.updatedAt), 'última atualização']);
   items.forEach(([value, label]) => {
@@ -3675,15 +3722,14 @@ function renderHome() {
   let shownReports = 0;
   let shownAreas = 0;
   getAreas().forEach((area) => {
-    const all = state.reports.filter((r) => r.area === area);
+    const all = itemsOf(state.reports.filter((r) => r.area === area));
     const areaMatches = !term || normalize(area).includes(term);
-    const pageMatches = (r) => r.pages.filter((p) => term && normalize(p.name).includes(term));
-    const reports = areaMatches
+    const items = areaMatches
       ? all
-      : all.filter((r) => normalize(r.name).includes(term) || pageMatches(r).length > 0);
-    if (reports.length === 0) return;
+      : all.filter((it) => normalize(it.name).includes(term) || (it.parent && normalize(it.parent).includes(term)));
+    if (items.length === 0) return;
     shownAreas += 1;
-    shownReports += reports.length;
+    shownReports += items.length;
 
     const item = document.createElement('li');
     const card = document.createElement('article');
@@ -3704,52 +3750,40 @@ function renderHome() {
     name.append(highlight(area, term));
     const count = document.createElement('span');
     count.className = 'area-card-count';
-    const areaPages = countPages(all);
-    count.textContent = areaPages
-      ? `${plural(all.length, 'relatório', 'relatórios')} · ${plural(areaPages, 'página', 'páginas')}`
-      : plural(all.length, 'relatório', 'relatórios');
+    count.textContent = plural(all.length, 'relatório', 'relatórios');
     titles.append(name, document.createElement('br'), count);
     head.append(icon, titles, svgIcon(['M5 12h14', 'm13 6 6 6-6 6'], 'area-card-arrow'));
 
     const list = document.createElement('ul');
     list.className = 'area-card-list';
-    const limit = term ? reports.length : CARD_PREVIEW;
-    reports.slice(0, limit).forEach((r) => {
+    const limit = term ? items.length : CARD_PREVIEW;
+    items.slice(0, limit).forEach((it) => {
       const li = document.createElement('li');
       const link = document.createElement('a');
-      link.href = hrefFor(area, r.id);
+      link.href = itemHref(it);
       const label = document.createElement('span');
-      label.append(highlight(r.name, term));
+      label.className = 'item-label';
+      const title = document.createElement('span');
+      title.className = 'item-name';
+      title.append(highlight(it.name, term));
+      label.append(title);
+      if (it.parent) {
+        const parent = document.createElement('small');
+        parent.className = 'item-parent';
+        parent.append(highlight(it.parent, term));
+        label.append(parent);
+      }
       link.append(label);
-      if (r.pages.length) {
-        const badge = document.createElement('small');
-        badge.className = 'page-count';
-        badge.textContent = plural(r.pages.length, 'pág.', 'págs.');
-        link.append(badge);
-      }
       li.append(link);
-      const matched = areaMatches && !term ? [] : pageMatches(r);
-      if (matched.length) {
-        const sub = document.createElement('ul');
-        sub.className = 'area-card-pages';
-        matched.forEach((p) => {
-          const pli = document.createElement('li');
-          const plink = document.createElement('a');
-          plink.href = hrefFor(area, r.id, p.id);
-          const plabel = document.createElement('span');
-          plabel.append(highlight(p.name, term));
-          plink.append(plabel);
-          pli.append(plink);
-          sub.append(pli);
-        });
-        li.append(sub);
-      }
       list.append(li);
     });
-    if (reports.length > limit) {
+    if (items.length > limit) {
       const more = document.createElement('li');
-      more.className = 'area-card-more';
-      more.textContent = `+ ${plural(reports.length - limit, 'outro', 'outros')}`;
+      const moreLink = document.createElement('a');
+      moreLink.className = 'area-card-more';
+      moreLink.href = hrefFor(area);
+      moreLink.textContent = `+ ${plural(items.length - limit, 'outro relatório', 'outros relatórios')}`;
+      more.append(moreLink);
       list.append(more);
     }
 
@@ -3770,15 +3804,14 @@ function renderHome() {
 function renderArea() {
   const active = getActiveReport();
   const area = active.area;
-  const inArea = state.reports.filter((r) => r.area === area);
-  lastByArea.set(area, active.id);
+  const items = itemsOf(state.reports.filter((r) => r.area === area));
+  const page = active.pages.find((p) => p.id === activePageId) || null;
+  const activeKey = page ? `${active.id}~${page.id}` : active.id;
+  lastByArea.set(area, activeKey);
 
   els.crumbArea.textContent = area;
   els.areaTitle.textContent = area;
-  const areaPages = countPages(inArea);
-  els.areaMeta.textContent = areaPages
-    ? `${plural(inArea.length, 'relatório', 'relatórios')} · ${plural(areaPages, 'página', 'páginas')}`
-    : plural(inArea.length, 'relatório', 'relatórios');
+  els.areaMeta.textContent = plural(items.length, 'relatório', 'relatórios');
   els.areaHeroIcon.replaceChildren(svgIcon(iconForArea(area)));
 
   els.areaChips.replaceChildren();
@@ -3790,7 +3823,7 @@ function renderArea() {
     chip.append(document.createTextNode(name));
     const count = document.createElement('span');
     count.className = 'area-chip-count';
-    count.textContent = String(state.reports.filter((r) => r.area === name).length);
+    count.textContent = String(countItems(state.reports.filter((r) => r.area === name)));
     chip.append(count);
     els.areaChips.append(chip);
   });
@@ -3798,19 +3831,20 @@ function renderArea() {
   if (currentChip) currentChip.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 
   els.tabs.replaceChildren();
-  inArea.forEach((report) => {
-    const selected = report.id === active.id;
+  items.forEach((it) => {
+    const selected = it.key === activeKey;
     const tab = document.createElement('button');
     tab.type = 'button';
     tab.className = 'tab';
-    tab.id = `tab-${report.id}`;
+    tab.id = `tab-${it.key}`;
     tab.setAttribute('role', 'tab');
     tab.setAttribute('aria-selected', String(selected));
     tab.setAttribute('aria-controls', 'report-panel');
     tab.tabIndex = selected ? 0 : -1;
-    tab.dataset.id = report.id;
-    tab.textContent = report.name;
-    tab.title = report.name;
+    tab.dataset.rid = it.report.id;
+    tab.dataset.pid = it.page ? it.page.id : '';
+    tab.title = it.parent ? `${it.name} — ${it.parent}` : it.name;
+    tab.textContent = it.name;
     els.tabs.append(tab);
   });
   const activeTab = els.tabs.querySelector('[aria-selected="true"]');
@@ -3819,39 +3853,19 @@ function renderArea() {
     els.frame.setAttribute('aria-labelledby', activeTab.id);
   }
 
-  const page = active.pages.find((p) => p.id === activePageId) || null;
-  renderPageNav(active, page);
-  const fullName = page ? `${active.name} › ${page.name}` : active.name;
-  els.reportName.replaceChildren(document.createTextNode(active.name));
+  const name = page ? page.name : active.name;
+  els.reportName.replaceChildren(document.createTextNode(name));
   if (page) {
-    const sep = document.createElement('span');
-    sep.className = 'report-name-page';
-    sep.textContent = ` › ${page.name}`;
-    els.reportName.append(sep);
+    const parent = document.createElement('span');
+    parent.className = 'report-name-parent';
+    parent.textContent = `Painel ${active.name}`;
+    els.reportName.append(parent);
   }
   const url = embedUrlFor(active, page);
-  els.iframe.title = fullName;
+  els.iframe.title = name;
   els.openPbiLink.href = url;
-  document.title = `${fullName} · ${area} | Indicadores ABIHPEC`;
+  document.title = `${name} · ${area} | Indicadores ABIHPEC`;
   loadIframe(url);
-}
-
-function renderPageNav(report, current) {
-  els.pageNav.hidden = report.pages.length === 0;
-  els.pageList.replaceChildren();
-  report.pages.forEach((p, index) => {
-    const link = document.createElement('a');
-    link.className = 'page-chip';
-    link.href = hrefFor(report.area, report.id, p.id);
-    if (current && p.id === current.id) link.setAttribute('aria-current', 'page');
-    const num = document.createElement('span');
-    num.className = 'page-chip-num';
-    num.textContent = String(index + 1);
-    num.setAttribute('aria-hidden', 'true');
-    link.append(num, document.createTextNode(p.name));
-    els.pageList.append(link);
-  });
-  els.pageCount.textContent = report.pages.length ? plural(report.pages.length, 'página', 'páginas') : '';
 }
 
 function render() {
@@ -4011,9 +4025,12 @@ function openReportDialog(mode) {
   const active = route.view === 'area' ? getActiveReport() : null;
   if (mode === 'edit') {
     if (!active) return;
-    els.dialogTitle.textContent = 'Editar relatório';
+    els.dialogTitle.textContent = active.pages.length ? 'Editar painel do Power BI' : 'Editar relatório';
     els.submitBtn.textContent = 'Salvar alterações';
     els.removeBtn.hidden = false;
+    els.removeBtn.textContent = active.pages.length
+      ? `Remover painel (${plural(active.pages.length, 'relatório', 'relatórios')})`
+      : 'Remover relatório';
     els.urlInput.value = active.url;
     els.nameInput.value = active.name;
     els.areaInput.value = active.area;
@@ -4054,8 +4071,10 @@ function handleReportSubmit(event) {
     markChanged();
     closePanel(els.reportDialog);
     activeId = active.id;
-    navigate(hrefFor(area, active.id), { replace: sameArea });
-    loadIframe(embedUrlFor(active, active.pages.find((p) => p.id === activePageId) || null), true);
+    const keptPage = active.pages.find((p) => p.id === activePageId) || active.pages[0] || null;
+    activePageId = keptPage ? keptPage.id : null;
+    navigate(hrefFor(area, active.id, activePageId), { replace: sameArea });
+    loadIframe(embedUrlFor(active, keptPage), true);
     showToast(MESSAGES.updated);
     return;
   }
@@ -4065,8 +4084,9 @@ function handleReportSubmit(event) {
   activeId = report.id;
   markChanged();
   closePanel(els.reportDialog);
-  navigate(hrefFor(area, report.id));
-  showToast(MESSAGES.added);
+  activePageId = pages[0] ? pages[0].id : null;
+  navigate(hrefFor(area, report.id, activePageId));
+  showToast(pages.length > 1 ? `${plural(pages.length, 'relatório adicionado', 'relatórios adicionados')}.` : MESSAGES.added);
 }
 
 function handleRemove() {
@@ -4498,15 +4518,16 @@ function handleTabKeydown(event) {
   else if (event.key === 'End') next = tabs.length - 1;
   if (next === null) return;
   event.preventDefault();
-  selectTab(tabs[next].dataset.id);
+  selectTab(tabs[next].dataset.rid, tabs[next].dataset.pid);
 }
 
-function selectTab(id) {
-  const report = state.reports.find((r) => r.id === id);
+function selectTab(rid, pid) {
+  const report = state.reports.find((r) => r.id === rid);
   if (!report) return;
-  activeId = id;
-  navigate(hrefFor(report.area, id), { replace: true });
-  const tab = document.getElementById(`tab-${id}`);
+  activeId = rid;
+  activePageId = pid || null;
+  navigate(hrefFor(report.area, rid, pid || null), { replace: true });
+  const tab = document.getElementById(`tab-${pid ? `${rid}~${pid}` : rid}`);
   if (tab) tab.focus();
 }
 
@@ -4590,7 +4611,7 @@ document.addEventListener('keydown', (event) => {
 
 els.tabs.addEventListener('click', (event) => {
   const tab = event.target.closest('[role="tab"]');
-  if (tab) selectTab(tab.dataset.id);
+  if (tab) selectTab(tab.dataset.rid, tab.dataset.pid);
 });
 els.tabs.addEventListener('keydown', handleTabKeydown);
 
