@@ -2304,6 +2304,236 @@ body {
   }
 }
 
+/* ---------- Páginas dos relatórios ---------- */
+.report-name-page {
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.page-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+}
+
+.page-nav-label {
+  flex: none;
+  padding-left: 4px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand-900);
+}
+
+.page-nav-count {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.page-list {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 2px;
+}
+
+.page-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding: 7px 14px 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.page-chip:hover {
+  border-color: var(--blue-300);
+  background: var(--brand-50);
+  color: var(--brand-700);
+}
+
+.page-chip[aria-current='page'] {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--bg);
+}
+
+.page-chip-num {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--brand-700);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.page-chip[aria-current='page'] .page-chip-num {
+  background: rgb(255 255 255 / 0.18);
+  border-color: rgb(255 255 255 / 0.35);
+  color: var(--bg);
+}
+
+.page-count {
+  flex: none;
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--brand-50);
+  color: var(--brand-700);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.area-card-pages {
+  margin: 0 0 4px 26px;
+  padding: 0 0 0 10px;
+  border-left: 1px solid var(--line);
+  list-style: none;
+}
+
+.area-card-pages a {
+  padding: 5px 10px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.area-card-pages a::before {
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+}
+
+/* Editor de páginas (ADM) */
+.pages-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.pages-field legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.pages-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pages-editor:empty {
+  display: none;
+}
+
+.page-row {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 0.9fr) minmax(0, 1.4fr) 36px;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-row-num {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--brand-50);
+  color: var(--brand-700);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.page-row input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 14px;
+}
+
+.page-row input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+.page-row input[aria-invalid='true'] {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px var(--error-pale);
+}
+
+.page-row-remove {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+
+.add-page-btn {
+  align-self: flex-start;
+  margin-top: 6px;
+}
+
+@media (max-width: 700px) {
+  .page-nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-nav-label {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .page-nav-count {
+    display: inline;
+  }
+
+  .page-row {
+    grid-template-columns: 26px minmax(0, 1fr) 36px;
+  }
+
+  .page-row-link {
+    grid-column: 2 / 3;
+  }
+}
+
 </style>
   </head>
   <body class="on-home">
@@ -2485,6 +2715,13 @@ body {
             </div>
           </div>
 
+          <nav class="page-nav" id="page-nav" aria-labelledby="page-nav-label" hidden>
+            <p class="page-nav-label" id="page-nav-label">
+              Páginas <span class="page-nav-count" id="page-count"></span>
+            </p>
+            <div class="page-list" id="page-list"></div>
+          </nav>
+
           <div class="report-frame" id="report-panel" role="tabpanel">
             <div class="skeleton" id="report-skeleton" aria-hidden="true">
               <span class="sk-line"></span>
@@ -2584,6 +2821,20 @@ body {
               Escolha uma área existente ou digite uma nova. Em branco, fica em “Geral”.
             </p>
           </div>
+
+          <fieldset class="field pages-field">
+            <legend class="field-label">Páginas do relatório (opcional)</legend>
+            <p class="field-help" id="pages-help">
+              Para cada página: abra o relatório no Power BI, clique na página e copie o link da barra do
+              navegador. Cada página vira um item no portal e abre direto nela.
+            </p>
+            <ol class="pages-editor" id="pages-editor" aria-describedby="pages-help"></ol>
+            <button type="button" class="btn btn-secondary btn-sm add-page-btn" id="add-page-btn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14" /><path d="M5 12h14" /></svg>
+              Adicionar página
+            </button>
+            <p class="field-error" id="pages-error" role="alert"></p>
+          </fieldset>
 
           <div class="info-box">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -2792,6 +3043,11 @@ const MESSAGES = {
   ghNoWrite: 'A chave não tem permissão de escrita. Em Permissions › Contents, escolha “Read and write”.',
   ghNetwork: 'Não foi possível falar com o GitHub. Verifique a internet e tente de novo.',
   ghConflict: 'O arquivo mudou no GitHub enquanto você editava. Tente publicar de novo.',
+  pageName: (n) => `Dê um nome para a página ${n}.`,
+  pageLink: (n) => `Cole o link da página ${n} (copiado da barra do navegador no Power BI).`,
+  pageInvalid: (n) => `O link da página ${n} não é de uma página do Power BI.`,
+  pageOtherReport: (n) => `O link da página ${n} é de outro relatório. Confira se copiou do relatório certo.`,
+  pageDuplicate: (n) => `A página ${n} está repetida.`,
 };
 
 /* ---------- Elementos ---------- */
@@ -2836,6 +3092,12 @@ const els = {
   areaChips: $('area-chips'),
   tabs: $('report-tabs'),
   reportName: $('report-name'),
+  pageNav: $('page-nav'),
+  pageList: $('page-list'),
+  pageCount: $('page-count'),
+  pagesEditor: $('pages-editor'),
+  addPageBtn: $('add-page-btn'),
+  pagesError: $('pages-error'),
   reloadBtn: $('reload-report-btn'),
   fullscreenBtn: $('fullscreen-btn'),
   openPbiLink: $('open-pbi-link'),
@@ -2871,7 +3133,8 @@ const els = {
 let published = { reports: [], admin: null, updatedAt: null, error: false };
 let state = { reports: [], admin: null };
 let activeId = null;
-let route = { view: 'home', area: null, reportId: null };
+let route = { view: 'home', area: null, reportId: null, pageId: null };
+let activePageId = null;
 let isAdmin = false;
 let dirty = false;
 let reportDialogMode = 'create';
@@ -2984,6 +3247,65 @@ function validateEmbedUrl(rawValue) {
   return { ok: true, url: parsed.href };
 }
 
+const PAGE_NAME_RE = /^[A-Za-z0-9_-]{1,100}$/;
+const MAX_PAGES = 60;
+
+function sanitizePages(list) {
+  if (!Array.isArray(list)) return [];
+  const seen = new Set();
+  const pages = [];
+  list.slice(0, MAX_PAGES).forEach((item, index) => {
+    if (!item || typeof item !== 'object') return;
+    const page = String(item.page || '');
+    if (!PAGE_NAME_RE.test(page) || seen.has(page)) return;
+    seen.add(page);
+    const id = cleanText(item.id, 80).replace(/[^\w-]/g, '') || createId();
+    pages.push({ id, page, name: cleanText(item.name, 60) || `Página ${index + 1}` });
+  });
+  return pages;
+}
+
+/* Lê o código da página a partir do link copiado no Power BI
+   (…/reports/<id-do-relatório>/<código-da-página>?…) ou do próprio código. */
+function parsePageRef(raw) {
+  const value = (raw || '').trim();
+  if (!value) return { ok: false, reason: 'empty' };
+  try {
+    const url = new URL(value);
+    const host = url.hostname.toLowerCase();
+    if (url.protocol !== 'https:' || !(host === 'app.powerbi.com' || host.endsWith('.powerbi.com'))) {
+      return { ok: false, reason: 'invalid' };
+    }
+    const fromParam = url.searchParams.get('pageName');
+    if (fromParam && PAGE_NAME_RE.test(fromParam)) {
+      return { ok: true, page: fromParam, reportId: (url.searchParams.get('reportId') || '').toLowerCase() };
+    }
+    const match = url.pathname.match(/\/reports\/([0-9a-f-]{8,})\/([A-Za-z0-9_-]+)/i);
+    if (match && PAGE_NAME_RE.test(match[2])) return { ok: true, page: match[2], reportId: match[1].toLowerCase() };
+    return { ok: false, reason: 'invalid' };
+  } catch {
+    return PAGE_NAME_RE.test(value) ? { ok: true, page: value, reportId: '' } : { ok: false, reason: 'invalid' };
+  }
+}
+
+function reportIdOf(url) {
+  try {
+    return (new URL(url).searchParams.get('reportId') || '').toLowerCase();
+  } catch {
+    return '';
+  }
+}
+
+function embedUrlFor(report, page) {
+  const url = new URL(report.url);
+  if (page) url.searchParams.set('pageName', page.page);
+  return url.href;
+}
+
+function countPages(reports) {
+  return reports.reduce((total, r) => total + r.pages.length, 0);
+}
+
 function sanitizeReports(list) {
   if (!Array.isArray(list)) return [];
   const seen = new Set();
@@ -3003,6 +3325,7 @@ function sanitizeReports(list) {
       url: check.url,
       name: cleanText(item.name, 70) || `Relatório ${index + 1}`,
       area: cleanText(item.area, 40) || DEFAULT_AREA,
+      pages: sanitizePages(item.pages),
     });
   });
   return result;
@@ -3105,7 +3428,11 @@ function clearDraft() {
 function payload(data) {
   return {
     admin: data.admin || undefined,
-    reports: data.reports.map(({ id, name, area, url }) => ({ id, name, area, url })),
+    reports: data.reports.map(({ id, name, area, url, pages }) =>
+      pages && pages.length
+        ? { id, name, area, url, pages: pages.map(({ id: pid, name: pname, page }) => ({ id: pid, name: pname, page })) }
+        : { id, name, area, url },
+    ),
   };
 }
 
@@ -3174,7 +3501,7 @@ function enterAdmin() {
   const draft = readDraft();
   state = draft
     ? { reports: draft.reports, admin: draft.admin || published.admin }
-    : { reports: published.reports.map((r) => ({ ...r })), admin: published.admin };
+    : { reports: published.reports.map((r) => ({ ...r, pages: r.pages.map((p) => ({ ...p })) })), admin: published.admin };
   updateDirty();
   render();
 }
@@ -3182,7 +3509,7 @@ function enterAdmin() {
 function leaveAdmin() {
   isAdmin = false;
   writeSession(false);
-  state = { reports: published.reports.map((r) => ({ ...r })), admin: published.admin };
+  state = { reports: published.reports.map((r) => ({ ...r, pages: r.pages.map((p) => ({ ...p })) })), admin: published.admin };
   updateDirty();
   render();
   showToast(MESSAGES.loggedOut);
@@ -3196,18 +3523,27 @@ function knownAdminConfig() {
 
 /* ---------- Navegação: #/  #/area/Nome  #/area/Nome/id ---------- */
 function parseRoute() {
-  const match = window.location.hash.match(/^#\/area\/([^/]+)(?:\/([^/]+))?\/?$/);
-  if (!match) return { view: 'home', area: null, reportId: null };
+  const match = window.location.hash.match(/^#\/area\/([^/]+)(?:\/([^/]+))?(?:\/([^/]+))?\/?$/);
+  const home = { view: 'home', area: null, reportId: null, pageId: null };
+  if (!match) return home;
   try {
-    return { view: 'area', area: decodeURIComponent(match[1]), reportId: match[2] ? decodeURIComponent(match[2]) : null };
+    return {
+      view: 'area',
+      area: decodeURIComponent(match[1]),
+      reportId: match[2] ? decodeURIComponent(match[2]) : null,
+      pageId: match[3] ? decodeURIComponent(match[3]) : null,
+    };
   } catch {
-    return { view: 'home', area: null, reportId: null };
+    return home;
   }
 }
 
-function hrefFor(area, reportId) {
+function hrefFor(area, reportId, pageId) {
   if (!area) return '#/';
-  return reportId ? `#/area/${encodeURIComponent(area)}/${encodeURIComponent(reportId)}` : `#/area/${encodeURIComponent(area)}`;
+  let hash = `#/area/${encodeURIComponent(area)}`;
+  if (reportId) hash += `/${encodeURIComponent(reportId)}`;
+  if (reportId && pageId) hash += `/${encodeURIComponent(pageId)}`;
+  return hash;
 }
 
 function navigate(hash, { replace = false } = {}) {
@@ -3235,12 +3571,15 @@ function getActiveReport() {
 function resolveAreaRoute() {
   const inArea = state.reports.filter((r) => r.area === route.area);
   if (inArea.length === 0) {
-    route = { view: 'home', area: null, reportId: null };
+    route = { view: 'home', area: null, reportId: null, pageId: null };
     history.replaceState(null, '', `${window.location.pathname}${window.location.search}#/`);
     return false;
   }
   const wanted = route.reportId || lastByArea.get(route.area) || activeId;
   activeId = inArea.some((r) => r.id === wanted) ? wanted : inArea[0].id;
+  const report = getActiveReport();
+  const wantedPage = route.reportId === report.id ? route.pageId : null;
+  activePageId = report.pages.some((p) => p.id === wantedPage) ? wantedPage : report.pages[0] ? report.pages[0].id : null;
   return true;
 }
 
@@ -3285,6 +3624,8 @@ function renderStats() {
   if (state.reports.length) {
     items.push([String(getAreas().length), getAreas().length === 1 ? 'área' : 'áreas']);
     items.push([String(state.reports.length), state.reports.length === 1 ? 'relatório' : 'relatórios']);
+    const pages = countPages(state.reports);
+    if (pages) items.push([String(pages), pages === 1 ? 'página' : 'páginas']);
   }
   if (published.updatedAt && !dirty) items.push([formatDate(published.updatedAt), 'última atualização']);
   items.forEach(([value, label]) => {
@@ -3336,7 +3677,10 @@ function renderHome() {
   getAreas().forEach((area) => {
     const all = state.reports.filter((r) => r.area === area);
     const areaMatches = !term || normalize(area).includes(term);
-    const reports = areaMatches ? all : all.filter((r) => normalize(r.name).includes(term));
+    const pageMatches = (r) => r.pages.filter((p) => term && normalize(p.name).includes(term));
+    const reports = areaMatches
+      ? all
+      : all.filter((r) => normalize(r.name).includes(term) || pageMatches(r).length > 0);
     if (reports.length === 0) return;
     shownAreas += 1;
     shownReports += reports.length;
@@ -3360,7 +3704,10 @@ function renderHome() {
     name.append(highlight(area, term));
     const count = document.createElement('span');
     count.className = 'area-card-count';
-    count.textContent = plural(all.length, 'relatório', 'relatórios');
+    const areaPages = countPages(all);
+    count.textContent = areaPages
+      ? `${plural(all.length, 'relatório', 'relatórios')} · ${plural(areaPages, 'página', 'páginas')}`
+      : plural(all.length, 'relatório', 'relatórios');
     titles.append(name, document.createElement('br'), count);
     head.append(icon, titles, svgIcon(['M5 12h14', 'm13 6 6 6-6 6'], 'area-card-arrow'));
 
@@ -3374,7 +3721,29 @@ function renderHome() {
       const label = document.createElement('span');
       label.append(highlight(r.name, term));
       link.append(label);
+      if (r.pages.length) {
+        const badge = document.createElement('small');
+        badge.className = 'page-count';
+        badge.textContent = plural(r.pages.length, 'pág.', 'págs.');
+        link.append(badge);
+      }
       li.append(link);
+      const matched = areaMatches && !term ? [] : pageMatches(r);
+      if (matched.length) {
+        const sub = document.createElement('ul');
+        sub.className = 'area-card-pages';
+        matched.forEach((p) => {
+          const pli = document.createElement('li');
+          const plink = document.createElement('a');
+          plink.href = hrefFor(area, r.id, p.id);
+          const plabel = document.createElement('span');
+          plabel.append(highlight(p.name, term));
+          plink.append(plabel);
+          pli.append(plink);
+          sub.append(pli);
+        });
+        li.append(sub);
+      }
       list.append(li);
     });
     if (reports.length > limit) {
@@ -3406,7 +3775,10 @@ function renderArea() {
 
   els.crumbArea.textContent = area;
   els.areaTitle.textContent = area;
-  els.areaMeta.textContent = plural(inArea.length, 'relatório', 'relatórios');
+  const areaPages = countPages(inArea);
+  els.areaMeta.textContent = areaPages
+    ? `${plural(inArea.length, 'relatório', 'relatórios')} · ${plural(areaPages, 'página', 'páginas')}`
+    : plural(inArea.length, 'relatório', 'relatórios');
   els.areaHeroIcon.replaceChildren(svgIcon(iconForArea(area)));
 
   els.areaChips.replaceChildren();
@@ -3447,11 +3819,39 @@ function renderArea() {
     els.frame.setAttribute('aria-labelledby', activeTab.id);
   }
 
-  els.reportName.textContent = active.name;
-  els.iframe.title = active.name;
-  els.openPbiLink.href = active.url;
-  document.title = `${active.name} · ${area} | Indicadores ABIHPEC`;
-  loadIframe(active.url);
+  const page = active.pages.find((p) => p.id === activePageId) || null;
+  renderPageNav(active, page);
+  const fullName = page ? `${active.name} › ${page.name}` : active.name;
+  els.reportName.replaceChildren(document.createTextNode(active.name));
+  if (page) {
+    const sep = document.createElement('span');
+    sep.className = 'report-name-page';
+    sep.textContent = ` › ${page.name}`;
+    els.reportName.append(sep);
+  }
+  const url = embedUrlFor(active, page);
+  els.iframe.title = fullName;
+  els.openPbiLink.href = url;
+  document.title = `${fullName} · ${area} | Indicadores ABIHPEC`;
+  loadIframe(url);
+}
+
+function renderPageNav(report, current) {
+  els.pageNav.hidden = report.pages.length === 0;
+  els.pageList.replaceChildren();
+  report.pages.forEach((p, index) => {
+    const link = document.createElement('a');
+    link.className = 'page-chip';
+    link.href = hrefFor(report.area, report.id, p.id);
+    if (current && p.id === current.id) link.setAttribute('aria-current', 'page');
+    const num = document.createElement('span');
+    num.className = 'page-chip-num';
+    num.textContent = String(index + 1);
+    num.setAttribute('aria-hidden', 'true');
+    link.append(num, document.createTextNode(p.name));
+    els.pageList.append(link);
+  });
+  els.pageCount.textContent = report.pages.length ? plural(report.pages.length, 'página', 'páginas') : '';
 }
 
 function render() {
@@ -3500,10 +3900,106 @@ function setUrlError(message) {
   else els.urlInput.removeAttribute('aria-invalid');
 }
 
+function addPageRow(page) {
+  const row = document.createElement('li');
+  row.className = 'page-row';
+  const index = els.pagesEditor.children.length + 1;
+
+  const num = document.createElement('span');
+  num.className = 'page-row-num';
+  num.setAttribute('aria-hidden', 'true');
+
+  const nameInput = document.createElement('input');
+  nameInput.type = 'text';
+  nameInput.className = 'page-row-name';
+  nameInput.maxLength = 60;
+  nameInput.placeholder = 'Nome da página';
+  nameInput.autocomplete = 'off';
+  nameInput.value = page ? page.name : '';
+  nameInput.setAttribute('aria-label', `Nome da página ${index}`);
+
+  const linkInput = document.createElement('input');
+  linkInput.type = 'text';
+  linkInput.className = 'page-row-link';
+  linkInput.placeholder = 'Link da página no Power BI';
+  linkInput.autocomplete = 'off';
+  linkInput.spellcheck = false;
+  linkInput.value = page ? page.page : '';
+  linkInput.setAttribute('aria-label', `Link da página ${index}`);
+  if (page) row.dataset.id = page.id;
+
+  const remove = document.createElement('button');
+  remove.type = 'button';
+  remove.className = 'icon-btn page-row-remove';
+  remove.setAttribute('aria-label', `Remover página ${index}`);
+  remove.append(svgIcon(['M18 6 6 18', 'm6 6 12 12']));
+  remove.addEventListener('click', () => {
+    row.remove();
+    renumberPageRows();
+  });
+
+  [nameInput, linkInput].forEach((input) =>
+    input.addEventListener('input', () => {
+      input.removeAttribute('aria-invalid');
+      els.pagesError.textContent = '';
+    }),
+  );
+
+  row.append(num, nameInput, linkInput, remove);
+  els.pagesEditor.append(row);
+  renumberPageRows();
+  return row;
+}
+
+function renumberPageRows() {
+  Array.from(els.pagesEditor.children).forEach((row, i) => {
+    const n = i + 1;
+    row.querySelector('.page-row-num').textContent = String(n);
+    row.querySelector('.page-row-name').setAttribute('aria-label', `Nome da página ${n}`);
+    row.querySelector('.page-row-link').setAttribute('aria-label', `Link da página ${n}`);
+    row.querySelector('.page-row-remove').setAttribute('aria-label', `Remover página ${n}`);
+  });
+  els.addPageBtn.hidden = els.pagesEditor.children.length >= MAX_PAGES;
+}
+
+/* Valida as linhas de páginas. Retorna a lista ou null (com o erro já mostrado). */
+function readPageRows(reportUrl) {
+  const expectedReport = reportIdOf(reportUrl);
+  const pages = [];
+  const seen = new Set();
+  const rows = Array.from(els.pagesEditor.children);
+  for (let i = 0; i < rows.length; i += 1) {
+    const row = rows[i];
+    const n = i + 1;
+    const nameInput = row.querySelector('.page-row-name');
+    const linkInput = row.querySelector('.page-row-link');
+    const name = cleanText(nameInput.value, 60);
+    const link = linkInput.value.trim();
+    if (!name && !link) continue;
+    const fail = (input, message) => {
+      input.setAttribute('aria-invalid', 'true');
+      els.pagesError.textContent = message;
+      input.focus();
+      return null;
+    };
+    if (!link) return fail(linkInput, MESSAGES.pageLink(n));
+    const ref = parsePageRef(link);
+    if (!ref.ok) return fail(linkInput, MESSAGES.pageInvalid(n));
+    if (ref.reportId && expectedReport && ref.reportId !== expectedReport) return fail(linkInput, MESSAGES.pageOtherReport(n));
+    if (seen.has(ref.page)) return fail(linkInput, MESSAGES.pageDuplicate(n));
+    if (!name) return fail(nameInput, MESSAGES.pageName(n));
+    seen.add(ref.page);
+    pages.push({ id: row.dataset.id || createId(), name, page: ref.page });
+  }
+  return pages;
+}
+
 function openReportDialog(mode) {
   if (!isAdmin) return;
   reportDialogMode = mode;
   setUrlError('');
+  els.pagesEditor.replaceChildren();
+  els.pagesError.textContent = '';
   els.reportForm.reset();
   els.areaOptions.replaceChildren();
   getAreas().forEach((area) => {
@@ -3521,12 +4017,14 @@ function openReportDialog(mode) {
     els.urlInput.value = active.url;
     els.nameInput.value = active.name;
     els.areaInput.value = active.area;
+    active.pages.forEach((p) => addPageRow(p));
   } else {
     els.dialogTitle.textContent = 'Adicionar relatório';
     els.submitBtn.textContent = 'Adicionar e abrir';
     els.removeBtn.hidden = true;
     if (active) els.areaInput.value = active.area;
   }
+  renumberPageRows();
   openPanel(els.reportDialog);
   els.urlInput.focus();
 }
@@ -3542,6 +4040,8 @@ function handleReportSubmit(event) {
   setUrlError('');
   const typedName = cleanText(els.nameInput.value, 70);
   const area = cleanText(els.areaInput.value, 40) || DEFAULT_AREA;
+  const pages = readPageRows(check.url);
+  if (!pages) return;
 
   if (reportDialogMode === 'edit') {
     const active = getActiveReport();
@@ -3550,16 +4050,17 @@ function handleReportSubmit(event) {
     active.url = check.url;
     active.name = typedName || active.name;
     active.area = area;
+    active.pages = pages;
     markChanged();
     closePanel(els.reportDialog);
     activeId = active.id;
     navigate(hrefFor(area, active.id), { replace: sameArea });
-    loadIframe(active.url, true);
+    loadIframe(embedUrlFor(active, active.pages.find((p) => p.id === activePageId) || null), true);
     showToast(MESSAGES.updated);
     return;
   }
 
-  const report = { id: createId(), url: check.url, name: typedName || `Relatório ${state.reports.length + 1}`, area };
+  const report = { id: createId(), url: check.url, name: typedName || `Relatório ${state.reports.length + 1}`, area, pages };
   state.reports.push(report);
   activeId = report.id;
   markChanged();
@@ -3877,7 +4378,7 @@ async function publishToGithub() {
     }
     const saved = JSON.parse(text);
     published = {
-      reports: state.reports.map((r) => ({ ...r })),
+      reports: state.reports.map((r) => ({ ...r, pages: r.pages.map((p) => ({ ...p })) })),
       admin: state.admin,
       updatedAt: saved.updatedAt,
       error: false,
@@ -3977,7 +4478,7 @@ function handleDownload() {
 }
 
 function handleDiscard() {
-  state = { reports: published.reports.map((r) => ({ ...r })), admin: published.admin };
+  state = { reports: published.reports.map((r) => ({ ...r, pages: r.pages.map((p) => ({ ...p })) })), admin: published.admin };
   clearDraft();
   lastByArea.clear();
   updateDirty();
@@ -4036,6 +4537,10 @@ els.ghToggle.addEventListener('click', () => {
 els.discardBtn.addEventListener('click', handleDiscard);
 els.removeBtn.addEventListener('click', handleRemove);
 els.pasteBtn.addEventListener('click', handlePaste);
+els.addPageBtn.addEventListener('click', () => {
+  const row = addPageRow(null);
+  row.querySelector('.page-row-name').focus();
+});
 els.reportForm.addEventListener('submit', handleReportSubmit);
 els.authForm.addEventListener('submit', handleAuthSubmit);
 
@@ -4092,7 +4597,7 @@ els.tabs.addEventListener('keydown', handleTabKeydown);
 els.reloadBtn.addEventListener('click', () => {
   const active = getActiveReport();
   if (!active) return;
-  loadIframe(active.url, true);
+  loadIframe(embedUrlFor(active, active.pages.find((p) => p.id === activePageId) || null), true);
   showToast(MESSAGES.reloaded);
 });
 
@@ -4119,7 +4624,7 @@ window.addEventListener('beforeunload', (event) => {
 /* ---------- Inicialização ---------- */
 async function init() {
   published = await loadPublished();
-  state = { reports: published.reports.map((r) => ({ ...r })), admin: published.admin };
+  state = { reports: published.reports.map((r) => ({ ...r, pages: r.pages.map((p) => ({ ...p })) })), admin: published.admin };
   route = parseRoute();
   if (readSession()) {
     await refreshPublishedFromGithub();
